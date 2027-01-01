@@ -1,0 +1,391 @@
+[01:51:54] ===== 8e秒解锁 · 一加/真我 Bootloader 自动解锁工具 v1.0.0 启动 =====
+[01:52:02] == 检测 adb / fastboot 环境 ... ==
+[01:52:02] adb:     C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe
+[01:52:02] fastboot: C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\fastboot.exe
+[01:52:02] == 等待设备连接（USB 调试需已开启）... ==
+[01:52:02] List of devices attached
+7aa1ea7d	device
+[01:52:02] List of devices attached
+7aa1ea7d	device
+[01:52:02] 设备已连接：7aa1ea7d
+[01:52:06] == 检测设备机型代号 ... ==
+[01:52:06] OPD2409
+[01:52:06] 机型代号（ro.product.model）：OPD2409
+[01:52:06] OP615CL1
+[01:52:06] 16
+[01:52:06] 机型校验通过：OPPO Pad 4 Pro（OPD2409，OP615CL1，Android 16）
+[01:52:06] == 安装 提权软件 base.apk ... ==
+[01:52:06] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe push C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\base.apk /data/local/tmp/base.apk
+[01:52:07] [stderr] C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\base.apk: 1 file pushed, 0 skipped. 39.8 MB/s (24651412 bytes in 0.590s)
+[01:52:07] [OK] base.apk 已推送到 /data/local/tmp/base.apk，正在 pm install ...
+[01:52:07] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe shell "pm install -r /data/local/tmp/base.apk"
+[01:52:42] Success
+[01:52:42] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe shell "rm -f /data/local/tmp/base.apk"
+[01:52:42] [OK] 提权软件 base.apk 安装完成。
+[01:52:42] == 安装 KernelSU ... ==
+[01:52:42] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe push C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\KernelSU.apk /data/local/tmp/KernelSU.apk
+[01:52:42] [stderr] C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\KernelSU.apk: 1 file pushed, 0 skipped. 33.1 MB/s (13637206 bytes in 0.393s)
+[01:52:42] [OK] KernelSU.apk 已推送到 /data/local/tmp/KernelSU.apk，正在 pm install ...
+[01:52:42] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe shell "pm install -r /data/local/tmp/KernelSU.apk"
+[01:52:57] Success
+[01:52:57] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe shell "rm -f /data/local/tmp/KernelSU.apk"
+[01:52:58] [OK] KernelSU 安装完成。
+[01:52:58] == root 校验与提权引导 ... ==
+[01:52:58] [stderr] /system/bin/sh: su: inaccessible or not found
+[01:52:58] me.weishu.kernelsu 已安装，请在 KernelSU 管理器中为 Shell（com.android.shell）授予 root 权限。
+[01:58:07] == 重新校验 root ... ==
+[01:58:08] uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+[01:58:08] [OK] root 校验通过：uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+[01:58:08] uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+[01:58:08] == 打印分区命名表 ... ==
+[01:58:08] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "ls /dev/block/by-name/"
+[01:58:08] ALIGN_TO_128K_1
+ALIGN_TO_128K_2
+DRIVER
+abl_a
+abl_b
+aop_a
+aop_b
+aop_config_a
+aop_config_b
+apdp
+apdp_full
+apdpb
+bluetooth_a
+bluetooth_b
+boot_a
+boot_b
+cdt
+connsec
+cpucp_a
+cpucp_b
+cpucp_dtb_a
+cpucp_dtb_b
+ddr
+devcfg_a
+devcfg_b
+devinfo
+dinfo
+dpm
+dsp_a
+dsp_b
+dtbo_a
+dtbo_b
+engineering_cdt_a
+engineering_cdt_b
+featenabler_a
+featenabler_b
+frp
+hybridswap
+hyp_a
+hyp_b
+imagefv_a
+imagefv_b
+init_boot_a
+init_boot_b
+keymaster_a
+keymaster_b
+keystore
+last_parti
+logfs
+mdcompress
+metadata
+misc
+modem_a
+modem_b
+multiimgoem_a
+multiimgoem_b
+multiimgqti_a
+multiimgqti_b
+nonmodemst1
+nonmodemst2
+ocdt
+oplus_sec_a
+oplus_sec_b
+oplusreserve1
+oplusreserve2
+oplusreserve3
+oplusreserve4
+oplusreserve5
+param
+pdp_a
+pdp_b
+pdp_cdb_a
+pdp_cdb_b
+persist
+pvmfw_a
+pvmfw_b
+qmcs
+qupfw_a
+qupfw_b
+qweslicstore_a
+qweslicstore_b
+rawdump
+recovery_a
+recovery_b
+sda
+sdb
+sdc
+sdd
+sde
+sdf
+secdata
+shrm_a
+shrm_b
+soccp_dcd_a
+soccp_dcd_b
+soccp_debug_a
+soccp_debug_b
+splash_a
+splash_b
+splash_odm
+spunvm
+spuservice_a
+spuservice_b
+ssd
+storsec
+super
+toolsfv
+tz_a
+tz_b
+tzsc
+uefi_a
+uefi_b
+uefisecapp_a
+uefisecapp_b
+uefivarstore
+userdata
+vbmeta_a
+vbmeta_b
+vbmeta_system_a
+vbmeta_system_b
+vbmeta_vendor_a
+vbmeta_vendor_b
+vendor_boot_a
+vendor_boot_b
+vm-bootsys_a
+vm-bootsys_b
+vm-persist
+xbl_a
+xbl_b
+xbl_config_a
+xbl_config_b
+xbl_ramdump_a
+xbl_ramdump_b
+xbl_sc_logs
+xbl_sc_test_mode
+[01:58:08] ---- /dev/block/by-name/ ----
+[01:58:08]   ALIGN_TO_128K_1
+[01:58:08]   ALIGN_TO_128K_2
+[01:58:08]   DRIVER
+[01:58:08]   abl_a
+[01:58:08]   abl_b
+[01:58:08]   aop_a
+[01:58:08]   aop_b
+[01:58:08]   aop_config_a
+[01:58:08]   aop_config_b
+[01:58:08]   apdp
+[01:58:08]   apdp_full
+[01:58:08]   apdpb
+[01:58:08]   bluetooth_a
+[01:58:08]   bluetooth_b
+[01:58:08]   boot_a
+[01:58:08]   boot_b
+[01:58:08]   cdt
+[01:58:08]   connsec
+[01:58:08]   cpucp_a
+[01:58:08]   cpucp_b
+[01:58:08]   cpucp_dtb_a
+[01:58:08]   cpucp_dtb_b
+[01:58:08]   ddr
+[01:58:08]   devcfg_a
+[01:58:08]   devcfg_b
+[01:58:08]   devinfo
+[01:58:08]   dinfo
+[01:58:08]   dpm
+[01:58:08]   dsp_a
+[01:58:08]   dsp_b
+[01:58:08]   dtbo_a
+[01:58:08]   dtbo_b
+[01:58:08]   engineering_cdt_a
+[01:58:08]   engineering_cdt_b
+[01:58:08]   featenabler_a
+[01:58:08]   featenabler_b
+[01:58:08]   frp
+[01:58:08]   hybridswap
+[01:58:08]   hyp_a
+[01:58:08]   hyp_b
+[01:58:08]   imagefv_a
+[01:58:08]   imagefv_b
+[01:58:08]   init_boot_a
+[01:58:08]   init_boot_b
+[01:58:08]   keymaster_a
+[01:58:08]   keymaster_b
+[01:58:08]   keystore
+[01:58:08]   last_parti
+[01:58:08]   logfs
+[01:58:08]   mdcompress
+[01:58:08]   metadata
+[01:58:08]   misc
+[01:58:08]   modem_a
+[01:58:08]   modem_b
+[01:58:08]   multiimgoem_a
+[01:58:08]   multiimgoem_b
+[01:58:08]   multiimgqti_a
+[01:58:08]   multiimgqti_b
+[01:58:08]   nonmodemst1
+[01:58:08]   nonmodemst2
+[01:58:08]   ocdt
+[01:58:08]   oplus_sec_a
+[01:58:08]   oplus_sec_b
+[01:58:08]   oplusreserve1
+[01:58:08]   oplusreserve2
+[01:58:08]   oplusreserve3
+[01:58:08]   oplusreserve4
+[01:58:08]   oplusreserve5
+[01:58:08]   param
+[01:58:08]   pdp_a
+[01:58:08]   pdp_b
+[01:58:08]   pdp_cdb_a
+[01:58:08]   pdp_cdb_b
+[01:58:08]   persist
+[01:58:08]   pvmfw_a
+[01:58:08]   pvmfw_b
+[01:58:08]   qmcs
+[01:58:08]   qupfw_a
+[01:58:08]   qupfw_b
+[01:58:08]   qweslicstore_a
+[01:58:08]   qweslicstore_b
+[01:58:08]   rawdump
+[01:58:08]   recovery_a
+[01:58:08]   recovery_b
+[01:58:08]   sda
+[01:58:08]   sdb
+[01:58:08]   sdc
+[01:58:08]   sdd
+[01:58:08]   sde
+[01:58:08]   sdf
+[01:58:08]   secdata
+[01:58:08]   shrm_a
+[01:58:08]   shrm_b
+[01:58:08]   soccp_dcd_a
+[01:58:08]   soccp_dcd_b
+[01:58:08]   soccp_debug_a
+[01:58:08]   soccp_debug_b
+[01:58:08]   splash_a
+[01:58:08]   splash_b
+[01:58:08]   splash_odm
+[01:58:08]   spunvm
+[01:58:08]   spuservice_a
+[01:58:08]   spuservice_b
+[01:58:08]   ssd
+[01:58:08]   storsec
+[01:58:08]   super
+[01:58:08]   toolsfv
+[01:58:08]   tz_a
+[01:58:08]   tz_b
+[01:58:08]   tzsc
+[01:58:08]   uefi_a
+[01:58:08]   uefi_b
+[01:58:08]   uefisecapp_a
+[01:58:08]   uefisecapp_b
+[01:58:08]   uefivarstore
+[01:58:08]   userdata
+[01:58:08]   vbmeta_a
+[01:58:08]   vbmeta_b
+[01:58:08]   vbmeta_system_a
+[01:58:08]   vbmeta_system_b
+[01:58:08]   vbmeta_vendor_a
+[01:58:08]   vbmeta_vendor_b
+[01:58:08]   vendor_boot_a
+[01:58:08]   vendor_boot_b
+[01:58:08]   vm-bootsys_a
+[01:58:08]   vm-bootsys_b
+[01:58:08]   vm-persist
+[01:58:08]   xbl_a
+[01:58:08]   xbl_b
+[01:58:08]   xbl_config_a
+[01:58:08]   xbl_config_b
+[01:58:08]   xbl_ramdump_a
+[01:58:08]   xbl_ramdump_b
+[01:58:08]   xbl_sc_logs
+[01:58:08]   xbl_sc_test_mode
+[01:58:08] ----------------------------
+[01:58:08] == 推送 abl 镜像到设备 ... ==
+[01:58:08] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d push C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\abl_ubl.img /data/local/tmp/abl_ubl.img
+[01:58:08] [stderr] C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\abl_ubl.img: 1 file pushed, 0 skipped. 436.9 MB/s (1048576 bytes in 0.002s)
+[01:58:08] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "su -c 'chmod 644 /data/local/tmp/abl_ubl.img'"
+[01:58:08] == 备份 abl_a ... ==
+[01:58:08] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "su -c 'dd if=/dev/block/by-name/abl_a of=/data/local/tmp/abl_a.bak bs=4096 2>&1 && echo DD_DONE'"
+[01:58:08] 256+0 records in
+256+0 records out
+1048576 bytes (1.0 M) copied, 0.005 s, 200 M/s
+DD_DONE
+[01:58:08] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "su -c 'chmod 644 /data/local/tmp/abl_a.bak'"
+[01:58:08] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d pull /data/local/tmp/abl_a.bak C:\Users\NiChl\AppData\Local\Temp\abl_backup_abl_a.img
+[01:58:09] [stderr] /data/local/tmp/abl_a.bak: 1 file pulled, 0 skipped. 26.2 MB/s (1048576 bytes in 0.038s)
+[01:58:09] [OK] abl_a 原始分区已备份 -> D:\OppoPad4Pro\欧加真8e强解\8e(工具箱)\backup\7aa1ea7d\20261230_015808\abl_a.img
+[01:58:09] == 刷写 abl_a <- abl_ubl.img ... ==
+[01:58:09] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "su -c 'dd if=/data/local/tmp/abl_ubl.img of=/dev/block/by-name/abl_a bs=4096 2>&1 && echo DD_DONE'"
+[01:58:09] 256+0 records in
+256+0 records out
+1048576 bytes (1.0 M) copied, 0.002 s, 500 M/s
+DD_DONE
+[01:58:09] [OK] abl_a 写入完成。
+[01:58:09] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "rm -f /data/local/tmp/abl_a.bak"
+[01:58:09] == 备份 abl_b ... ==
+[01:58:09] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "su -c 'dd if=/dev/block/by-name/abl_b of=/data/local/tmp/abl_b.bak bs=4096 2>&1 && echo DD_DONE'"
+[01:58:09] 256+0 records in
+256+0 records out
+1048576 bytes (1.0 M) copied, 0.007 s, 143 M/s
+DD_DONE
+[01:58:09] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "su -c 'chmod 644 /data/local/tmp/abl_b.bak'"
+[01:58:09] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d pull /data/local/tmp/abl_b.bak C:\Users\NiChl\AppData\Local\Temp\abl_backup_abl_b.img
+[01:58:09] [stderr] /data/local/tmp/abl_b.bak: 1 file pulled, 0 skipped. 30.5 MB/s (1048576 bytes in 0.033s)
+[01:58:09] [OK] abl_b 原始分区已备份 -> D:\OppoPad4Pro\欧加真8e强解\8e(工具箱)\backup\7aa1ea7d\20261230_015808\abl_b.img
+[01:58:09] == 刷写 abl_b <- abl_ubl.img ... ==
+[01:58:09] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "su -c 'dd if=/data/local/tmp/abl_ubl.img of=/dev/block/by-name/abl_b bs=4096 2>&1 && echo DD_DONE'"
+[01:58:10] 256+0 records in
+256+0 records out
+1048576 bytes (1.0 M) copied, 0.002 s, 500 M/s
+DD_DONE
+[01:58:10] [OK] abl_b 写入完成。
+[01:58:10] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "rm -f /data/local/tmp/abl_b.bak"
+[01:58:10] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d shell "rm -f /data/local/tmp/abl_ubl.img"
+[01:58:10] [OK] abl A/B 双槽刷写全部完成。
+[01:58:14] == 正在重启进入 Fastboot ... ==
+[01:58:14] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\adb.exe -s 7aa1ea7d reboot bootloader
+[01:58:19] == 正在检测 Fastboot 设备 ... ==
+[01:58:19] [轮询 1] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:58:32] [轮询 9] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:58:44] [轮询 17] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:58:57] [轮询 25] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:59:09] [轮询 33] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:59:21] [轮询 41] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:59:34] [轮询 49] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:59:46] [轮询 57] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[01:59:59] [轮询 65] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:00:11] [轮询 73] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:00:24] [轮询 81] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:00:36] [轮询 89] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:00:49] [轮询 97] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:01:01] [轮询 105] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:01:13] [轮询 113] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:01:26] [轮询 121] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:01:38] [轮询 129] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:01:51] [轮询 137] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:02:03] [轮询 145] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:02:16] [轮询 153] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:02:28] [轮询 161] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:02:41] [轮询 169] 尚未检测到 Fastboot 设备，请等待手机进入 Fastboot 界面并保持数据线连接...
+[02:02:50] 7aa1ea7d	 fastboot
+[02:02:50] [轮询 175] 检测到 Fastboot 设备：7aa1ea7d
+[02:02:50] == 执行 fastboot flashing unlock（设备 7aa1ea7d）... ==
+[02:02:50] 如手机屏幕出现解锁确认界面，请按音量键选择 Unlock，再按电源键确认。
+[02:02:50] $ C:\Users\NiChl\AppData\Local\Temp\_MEI00008bbc2\resources\platform-tools\fastboot.exe flashing unlock
+[02:02:50] [stderr] OKAY [  0.025s]
+Finished. Total time: 0.026s
+[02:02:50] fastboot flashing unlock 输出：
+OKAY [  0.025s]
+Finished. Total time: 0.026s
+[02:02:53] [OK] bootloader 解锁指令执行完毕。
